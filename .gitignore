@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# keep the env template in git
+!.env.example
+
+# copied from node_modules on install (scripts/copy-maplibre-worker.mjs)
+/public/maplibre-gl-worker.mjs
