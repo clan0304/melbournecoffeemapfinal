@@ -11,7 +11,7 @@ import type { Cafe } from "@/lib/cafes";
 import { cn } from "@/lib/utils";
 
 // Google Maps / Directions / Instagram, shared by the cafe card and the map
-// popup.
+// popup. Taller on touch screens so they are easy to hit with a thumb.
 export function CafeLinkButtons({
   cafe,
   className,
@@ -25,7 +25,7 @@ export function CafeLinkButtons({
         href={getGoogleMapsUrl(cafe)}
         target="_blank"
         rel="noopener noreferrer"
-        className={buttonVariants({ size: "sm" })}
+        className={cn(buttonVariants({ size: "sm" }), "pointer-coarse:h-9")}
       >
         <MapPinned data-icon="inline-start" />
         Google Maps
@@ -34,7 +34,10 @@ export function CafeLinkButtons({
         href={getDirectionsUrl(cafe)}
         target="_blank"
         rel="noopener noreferrer"
-        className={buttonVariants({ variant: "outline", size: "sm" })}
+        className={cn(
+          buttonVariants({ variant: "outline", size: "sm" }),
+          "pointer-coarse:h-9",
+        )}
       >
         <Navigation data-icon="inline-start" />
         Directions
@@ -46,7 +49,10 @@ export function CafeLinkButtons({
           rel="noopener noreferrer"
           aria-label={`Instagram @${cafe.instagram_handle}`}
           title={`@${cafe.instagram_handle}`}
-          className={buttonVariants({ variant: "outline", size: "icon-sm" })}
+          className={cn(
+            buttonVariants({ variant: "outline", size: "icon-sm" }),
+            "pointer-coarse:size-9",
+          )}
         >
           <InstagramIcon />
         </a>

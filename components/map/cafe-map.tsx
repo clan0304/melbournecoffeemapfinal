@@ -62,7 +62,20 @@ export function CafeMap({ cafes, selectedId, onSelect }: CafeMapProps) {
       });
       map.addControl(new lib.NavigationControl({ showCompass: false }));
 
-      const popup = new lib.Popup({ offset: 32, maxWidth: "280px" });
+      // On a phone the attribution opens as a two-line box over the map and
+      // only folds away when the map is dragged, which takes two fingers
+      // here. Start it folded to its ⓘ button instead (tap to read). 640px
+      // is MapLibre's own compact breakpoint; wider maps keep it open.
+      const mapElement = map.getContainer();
+      map.once("load", () => {
+        if (mapElement.offsetWidth > 640) return;
+        mapElement
+          .querySelector(".maplibregl-ctrl-attrib")
+          ?.classList.remove("maplibregl-compact-show");
+      });
+
+      // Wide enough for the three link buttons on one row at touch size.
+      const popup = new lib.Popup({ offset: 32, maxWidth: "300px" });
       popup.on("close", () => onSelectRef.current(null));
 
       mapRef.current = map;

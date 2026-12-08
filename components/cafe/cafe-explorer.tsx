@@ -136,35 +136,38 @@ export function CafeExplorer({ cafes }: { cafes: Cafe[] }) {
             </div>
 
             {/* One swipeable row on phones so the sticky bar stays short;
-                wraps from md up. The padding keeps focus rings unclipped. */}
+                wraps from md up. The padding keeps focus rings unclipped.
+                Clear sits outside the scroller so it is always in reach. */}
             {usedCategories.length > 0 && (
-              <div
-                role="group"
-                aria-label="Filter by what a cafe is known for"
-                className="-mx-4 -my-1 flex gap-1.5 overflow-x-auto px-4 py-1 [scrollbar-width:none] md:m-0 md:flex-wrap md:overflow-visible md:p-0"
-              >
-                {usedCategories.map(({ id, label, icon: Icon }) => {
-                  const isActive = categories.includes(id);
-                  return (
-                    <Button
-                      key={id}
-                      variant={isActive ? "default" : "outline"}
-                      size="sm"
-                      aria-pressed={isActive}
-                      onClick={() => toggleCategory(id)}
-                      className="rounded-full"
-                    >
-                      <Icon data-icon="inline-start" />
-                      {label}
-                    </Button>
-                  );
-                })}
+              <div className="-mr-4 flex items-start gap-1.5 md:mr-0">
+                <div
+                  role="group"
+                  aria-label="Filter by what a cafe is known for"
+                  className="-my-1 -ml-4 flex min-w-0 flex-1 gap-1.5 overflow-x-auto px-4 py-1 [scrollbar-width:none] md:m-0 md:flex-wrap md:overflow-visible md:p-0"
+                >
+                  {usedCategories.map(({ id, label, icon: Icon }) => {
+                    const isActive = categories.includes(id);
+                    return (
+                      <Button
+                        key={id}
+                        variant={isActive ? "default" : "outline"}
+                        size="sm"
+                        aria-pressed={isActive}
+                        onClick={() => toggleCategory(id)}
+                        className="rounded-full pointer-coarse:h-9"
+                      >
+                        <Icon data-icon="inline-start" />
+                        {label}
+                      </Button>
+                    );
+                  })}
+                </div>
                 {categories.length > 0 && (
                   <Button
                     variant="ghost"
                     size="sm"
                     onClick={() => setCategories([])}
-                    className="rounded-full text-muted-foreground"
+                    className="mr-4 rounded-full text-muted-foreground md:mr-0 pointer-coarse:h-9"
                   >
                     Clear
                   </Button>
@@ -174,9 +177,10 @@ export function CafeExplorer({ cafes }: { cafes: Cafe[] }) {
           </div>
         </div>
 
-        {/* auto-rows-fr makes every row as tall as the tallest card, so all
-            cards share one size. */}
-        <ul className="mx-auto grid max-w-6xl auto-rows-fr grid-cols-1 gap-4 p-4 sm:grid-cols-2 md:p-6 lg:grid-cols-3">
+        {/* From two columns up, auto-rows-fr makes every row as tall as the
+            tallest card, so all cards share one size. In a single column that
+            would only add empty space, so cards keep their own height. */}
+        <ul className="mx-auto grid max-w-6xl grid-cols-1 sm:auto-rows-fr gap-4 p-4 sm:grid-cols-2 md:p-6 lg:grid-cols-3">
           {visibleCafes.map((cafe) => (
             <li key={cafe.id} className="flex">
               <CafeCard
